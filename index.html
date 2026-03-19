@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V4 App Builder — UI Element Library</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#0f172a;color:#e2e8f0;overflow:hidden}
+.app{display:flex;height:100vh}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V4 App Builder - UI Element Library</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#0f172a;color:#e2e8f0;overflow:hidden}
+.app{display:flex;height:100vh}
+.sidebar{width:250px;min-width:250px;background:#1e293b;border-right:1px solid #334155;overflow-y:auto;padding:16px 0}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:#334155;border-radius:4px}
+.sb-hdr{padding:0 16px 16px;border-bottom:1px solid #334155;margin-bottom:12px}
+.sb-title{font-size:15px;font-weight:700;color:#f1f5f9}
+.sb-sub{font-size:11px;color:#94a3b8;margin-top:2px}
+.sb-cat{padding:8px 16px;font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:1px;margin-top:8px}
+.sb-item{padding:6px 16px 6px 28px;font-size:13px;color:#94a3b8;cursor:pointer;transition:all .15s;border-radius:0 6px 6px 0;margin-right:8px}
+.sb-item:hover{color:#cbd5e1}
+.sb-item.active{color:#f1f5f9;background:#3b82f6;font-weight:600}
+.main{flex:1;overflow-y:auto;padding:32px}
+.main::-webkit-scrollbar{width:6px}
+.main::-webkit-scrollbar-thumb{background:#334155;border-radius:4px}
+.content{max-width:860px}
+.breadcrumb{font-size:12px;color:#64748b;margin-bottom:20px}
+.breadcrumb span{color:#94a3b8}
+h1{font-size:28px;font-weight:800;color:#f1f5f9;margin-bottom:8px}
+.cat-label{font-size:13px;color:#64748b;margin-bottom:24px}
+.cat-label span{color:#3b82f6}
+.note{background:#1e3a5f;border:1px solid #2563eb;border-radius:8px;padding:12px 16px;margin-bottom:20px;font-size:13px;color:#93c5fd;line-height:1.6}
+.code-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.code-title{font-size:14px;font-weight:700;color:#cbd5e1}
+.copy-btn{background:#334155;color:#e2e8f0;border:none;border-radius:6px;padding:5px 14px;font-size:12px;cursor:pointer;font-weight:500;transition:background .2s}
+.copy-btn:hover{background:#475569}
+.copy-btn.copied{background:#059669}
+pre{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;overflow-x:auto;font-size:13px;line-height:1.6;color:#e2e8f0;font-family:'SF Mono','Fira Code','Cascadia Code',monospace;margin-bottom:28px}
+.props-title{font-size:16px;font-weight:700;color:#cbd5e1;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:8px 12px;color:#64748b;font-weight:600;border-bottom:2px solid #334155}
+td{padding:8px 12px;border-bottom:1px solid #1e293b;vertical-align:top}
+td code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:12px;font-family:'SF Mono',monospace}
+.pk{color:#7dd3fc}.pv{color:#86efac}
+.key{color:#7dd3fc}.str{color:#86efac}.num{color:#c4b5fd}.bool{color:#fbbf24}.cmt{color:#64748b}
+.search-box{margin:0 16px 12px;position:relative}
+.search-box input{width:100%;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:8px 12px 8px 32px;color:#e2e8f0;font-size:12px;outline:none}
+.search-box input:focus{border-color:#3b82f6}
+.search-box svg{position:absolute;left:10px;top:9px}
+</style>
+</head>
+<body>
+<div class="app"><div class="sidebar" id="sidebar"></div><div class="main"><div class="content" id="content"></div></div></div>
+<script>
+var L={"Input Elements":{"Text Element":{s:'{\n  "type": "input",\n  "label": "Client Name",\n  "required": false,\n  "element_id": "client_name",\n  "input_type": "text"\n}',n:"",p:[["type","string",'"input"',"Component type"],["input_type","string",'"text"',"Single-line text"],["label","string",'"Client Name"',"Field label"],["placeholder","string",'"Enter name"',"Placeholder"],["element_id","string",'"client_name"',"Unique ID"],["field_name","string",'"client_name"',"Save key"],["required","boolean","false","Required"],["disabled","boolean","false","Disable"],["width","number","6","Grid width 1-12"],["value","string",'""',"Pre-filled value"],["onchange","object","{ }","Change actions"]]},"On Required":{s:'{\n  "type": "input",\n  "label": "Client Name",\n  "required": true,\n  "element_id": "client_name",\n  "input_type": "text"\n}',n:"When required: true, shows validation error if empty.",p:[["required","boolean","true","Mandatory"],["required_condition","string","\"'{{type}}'=='invoice'\"","Conditional req"],["check_required","boolean","true","Validate on click"],["required_element_ids","array",'["id"]',"IDs to validate"]]},"Email":{s:'{\n  "type": "input",\n  "label": "Email",\n  "element_id": "email",\n  "input_type": "email",\n  "placeholder": "Enter email",\n  "width": 6\n}',n:"",p:[["input_type","string",'"email"',"Email validation"]]},"Phone Number":{s:'{\n  "type": "input",\n  "label": "Phone",\n  "element_id": "phone",\n  "input_type": "phone",\n  "placeholder": "+1 (555) 000-0000",\n  "width": 6\n}',n:"",p:[["input_type","string",'"phone"',"Phone input"]]},"Dropdown":{s:'{\n  "type": "input",\n  "input_type": "dropdown",\n  "label": "Technician",\n  "element_id": "input_tech",\n  "display_field": "name",\n  "value_field": "id",\n  "searchable": true,\n  "data": "{{techs.data}}",\n  "width": 6,\n  "onchange": {\n    "1": {\n      "type": "update_data",\n      "key": "slots",\n      "query": "SELECT * FROM availability WHERE tech_id = \'{{input_data.input_tech}}\'"\n    }\n  }\n}',n:"Static (dropdown_options) or dynamic (data).",p:[["input_type","string",'"dropdown"',"Select list"],["display_field","string",'"name"',"Display field"],["value_field","string",'"id"',"Value field"],["searchable","boolean","true","Search filter"],["is_multi","boolean","false","Multi-select"],["dropdown_options","array",'["a","b"]',"Static opts"],["data","string",'"{{q.data}}"',"Dynamic opts"]]},"Number":{s:'{\n  "type": "input",\n  "label": "Quantity",\n  "input_type": "number",\n  "element_id": "qty",\n  "min": 0,\n  "max": 1000,\n  "width": 4\n}',n:"",p:[["input_type","string",'"number"',"Numeric"],["min","number","0","Min"],["max","number","1000","Max"]]},"Date":{s:'{\n  "type": "input",\n  "label": "Date",\n  "input_type": "date",\n  "element_id": "dt",\n  "date_format": "dd MMM yyyy",\n  "enable_range": false,\n  "width": 4\n}',n:"",p:[["input_type","string",'"date"',"Date picker"],["date_format","string",'"dd MMM yyyy"',"Format"],["enable_range","boolean","false","Range"]]},"Location":{s:'{\n  "type": "input",\n  "label": "Location",\n  "input_type": "location",\n  "element_id": "loc",\n  "width": 12\n}',n:"",p:[["input_type","string",'"location"',"Address picker"]]},"File":{s:'{\n  "type": "input",\n  "label": "Files",\n  "input_type": "file",\n  "element_id": "files",\n  "width": 12\n}',n:"",p:[["input_type","string",'"file"',"File upload"]]},"Image":{s:'{\n  "type": "input",\n  "label": "Photos",\n  "input_type": "image",\n  "element_id": "photos",\n  "width": 12\n}',n:"",p:[["input_type","string",'"image"',"Image upload"]]},"Checkbox":{s:'{\n  "type": "input",\n  "label": "Urgent",\n  "input_type": "checkbox",\n  "element_id": "urgent",\n  "value": "false"\n}',n:"",p:[["input_type","string",'"checkbox"',"Boolean toggle"]]}},"Components":{"Card View":{s:'{\n  "type": "container",\n  "color": "#FFFFFF",\n  "width": 12,\n  "border_radius": 12,\n  "border_color": "#E5E7EB",\n  "border_width": 1,\n  "padding_top": 20,\n  "padding_left": 20,\n  "padding_right": 20,\n  "padding_bottom": 20,\n  "box_shadow": "0 1px 4px rgba(0,0,0,0.08)",\n  "ui": [\n    { "type": "text", "text": "Title", "font_size": 18, "font_weight": "700" }\n  ]\n}',n:"Use border_left_width for accent cards.",p:[["type","string",'"container"',"Container"],["color","string",'"#FFF"',"Background"],["border_radius","number","12","Rounding"],["box_shadow","string",'"0 1px..."',"Shadow"],["ui","array","[...]","Children"]]},"Table View":{s:'{\n  "type": "table",\n  "data": "jobs.data",\n  "width": 12,\n  "pageSize": 15,\n  "show_search": true,\n  "show_pagination": true,\n  "stripe_rows": true,\n  "header_background_color": "#F9FAFB",\n  "columns": [\n    { "type": "text", "field": "name", "title": "Name", "width": 200 },\n    {\n      "type": "custom", "field": "status", "title": "Status",\n      "renderer": [{\n        "type": "container",\n        "child": { "type": "text", "text": "{{status}}",\n          "color_key": "status",\n          "color_map": { "active": "#10B981", "pending": "#F59E0B" } },\n        "decoration": { "color_key": "status",\n          "color_map": { "active": "#D1FAE5", "pending": "#FEF3C7" },\n          "borderRadius": 6 }\n      }]\n    }\n  ],\n  "actions": [{\n    "type": "button", "icon": "eye", "btn_type": "icon_button",\n    "onclick": { "1": { "type": "navigation", "view_id": "detail", "arguments": { "id": "{{rowData.id}}" }, "navigation_type": "view" } }\n  }]\n}',n:"",p:[["columns","array","[...]","Column defs"],["actions","array","[...]","Row actions"],["pageSize","number","15","Rows/page"],["show_search","boolean","true","Search"],["stripe_rows","boolean","true","Alt colors"]]},"Kanban":{s:'{\n  "type": "kanban",\n  "data": "kanban_data",\n  "height": 750,\n  "board_config": {\n    "id_field": "id",\n    "list_field": "status",\n    "list_order": ["draft","assigned","done"],\n    "title_field": "title",\n    "description_field": "client"\n  },\n  "on_item_moved": {\n    "1": { "type": "execute_query", "query": "UPDATE jobs SET status=\'{{newColumn}}\' WHERE id=\'{{id}}\'" }\n  }\n}',n:"",p:[["board_config","object","{...}","Column config"],["on_item_moved","object","{...}","Move action"]]},"Tab Group":{s:'{\n  "type": "tab_group",\n  "height": 600,\n  "ui": [\n    { "label": "Overview", "ui": [{ "type": "text", "text": "Content" }] },\n    { "label": "History", "ui": [{ "type": "table", "data": "history.data" }] }\n  ]\n}',n:"",p:[["ui","array","[{label,ui}]","Tab defs"],["height","number","600","Height"]]},"Popup":{s:'{\n  "type": "popup",\n  "element_id": "my_popup",\n  "title": "Add Note",\n  "width": 500,\n  "height": 400,\n  "scrollable": true,\n  "ui": [\n    { "type": "input", "input_type": "multi_line", "label": "Note", "element_id": "note" },\n    {\n      "type": "button", "text": "Save", "btn_type": "filled_button",\n      "onclick": {\n        "1": { "type": "execute_query", "query": "INSERT INTO notes (note) VALUES (\'{{input_data.note}}\')" },\n        "2": { "type": "close_popup" },\n        "3": { "type": "refresh_data", "element_id": "notes_list" }\n      }\n    }\n  ]\n}',n:"Open via: { \"1\": { \"type\": \"popup\", \"element_id\": \"my_popup\" } }",p:[["title","string",'"Add Note"',"Header"],["width","number","500","Width"],["height","number","400","Height"],["scrollable","boolean","true","Scroll"]]},"KPI Cards":{s:'{\n  "type": "grouped_counter_1",\n  "width": 12,\n  "columns": 4,\n  "isBackground": true,\n  "cards": [\n    { "icon": "briefcase", "text": "{{stats.data.[0].active}}", "label": "Active", "color": "#DBEAFE", "icon_color": "#2563EB", "text_font_size": 24 },\n    { "icon": "check-circle", "text": "{{stats.data.[0].done}}", "label": "Done", "color": "#D1FAE5", "icon_color": "#059669", "text_font_size": 24 }\n  ]\n}',n:"",p:[["cards","array","[{icon,text,label}]","Cards"],["columns","number","4","Per row"]]},"Charts":{s:'// Donut\n{ "type": "donut_chart", "data": "funnel.data", "label": "status", "value": "count",\n  "colors": { "draft": "#8B5CF6", "approved": "#10B981" } }\n\n// Bar\n{ "type": "bar_chart", "data": "rev.data", "label": "month", "value": "revenue",\n  "colors": { "revenue": "#3B82F6" } }',n:"",p:[["data","string",'"q.data"',"Source"],["label","string",'"status"',"Labels"],["value","string",'"count"',"Values"],["colors","object","{...}","Colors"]]}},"Layout":{"Sidebar":{s:'{\n  "type": "sidebar",\n  "width": 240,\n  "background_color": "#1E293B",\n  "header": "MyApp",\n  "header_color": "#FFFFFF",\n  "items": [{\n    "icon": "home", "label": "Dashboard",\n    "active_icon_color": "#FFF",\n    "active_background_color": "#3B82F6",\n    "inactive_icon_color": "#9CA3AF",\n    "onclick": { "1": { "type": "navigation", "view_id": "home", "navigation_type": "view" } }\n  }]\n}',n:"",p:[["items","array","[{icon,label}]","Nav items"],["header","string",'"MyApp"',"App name"],["width","number","240","Width"]]},"Row":{s:'{\n  "type": "row",\n  "width": 12,\n  "cross_axis_alignment": "center",\n  "ui": [\n    { "type": "text", "text": "Title", "font_size": 22, "font_weight": "700" },\n    { "type": "spacer" },\n    { "type": "button", "text": "Add", "btn_type": "filled_button", "background_color": "#3B82F6", "text_color": "#FFF" }\n  ]\n}',n:"",p:[["cross_axis_alignment","string",'"center"',"V-align"],["main_axis_alignment","string",'"start"',"H-align"]]},"Column":{s:'{\n  "type": "column",\n  "width": 6,\n  "ui": [\n    { "type": "text", "text": "Title", "font_size": 18, "font_weight": "700" },\n    { "type": "space_widget", "space": 4 },\n    { "type": "text", "text": "Sub", "font_size": 13, "color": "#6B7280" }\n  ]\n}',n:"",p:[["expanded","boolean","false","Fill space"],["scrollable","boolean","false","Scroll"]]},"Wrap":{s:'{\n  "type": "wrap",\n  "width": 12,\n  "spacing": 16,\n  "run_spacing": 12,\n  "ui": [\n    { "type": "container", "width": 3, "ui": [] },\n    { "type": "container", "width": 3, "ui": [] }\n  ]\n}',n:"",p:[["spacing","number","16","H gap"],["run_spacing","number","12","V gap"]]},"Spacer":{s:'// Fixed gap\n{ "type": "space_widget", "space": 24 }\n\n// Flex spacer\n{ "type": "spacer" }\n\n// Divider\n{ "type": "divider", "color": "#E5E7EB", "thickness": 1 }',n:"",p:[["space","number","24","Gap px"]]}},"Functions":{"Navigation":{s:'// To view\n{ "type": "navigation", "view_id": "detail", "navigation_type": "view",\n  "arguments": { "id": "{{rowData.id}}" } }\n\n// To URL\n{ "type": "navigation", "navigation_type": "url", "url": "https://example.com" }\n\n// Back\n{ "type": "navigation", "back": true }',n:"",p:[["navigation_type","string",'"view"|"url"',"Target"],["view_id","string",'"detail"',"View"],["arguments","object","{k:v}","Data"],["back","boolean","true","Back"]]},"Execute Query":{s:'// INSERT\n{ "type": "execute_query",\n  "query": "INSERT INTO jobs (title) VALUES (\'{{input_data.title}}\')",\n  "success_message": "Created!" }\n\n// UPDATE\n{ "type": "execute_query",\n  "query": "UPDATE jobs SET status=\'done\' WHERE id=\'{{arguments.id}}\'" }\n\n// DELETE\n{ "type": "execute_query",\n  "query": "UPDATE jobs SET delete=true WHERE id=\'{{rowData.id}}\'" }',n:"",p:[["query","string",'"SQL"',"Statement"],["success_message","string",'"Saved!"',"Toast"]]},"Update Data":{s:'{ "type": "update_data", "key": "jobs_list",\n  "query": "SELECT * FROM jobs WHERE status=\'{{input_data.filter}}\' ORDER BY created_at DESC" }',n:"",p:[["key","string",'"jobs_list"',"Source to refresh"],["query","string",'"SELECT..."',"Override query"]]},"Toast":{s:'{ "type": "toast", "message": "Saved!", "toast_type": "success", "duration": "3" }',n:"",p:[["message","string",'"Saved!"',"Text"],["toast_type","string",'"success"',"Style"],["duration","string",'"3"',"Seconds"]]},"API Call":{s:'{\n  "type": "api",\n  "api_type": "POST",\n  "url": "https://n8n.example.com/webhook/sms",\n  "body": { "phone": "{{data.[0].phone}}", "message": "On the way" },\n  "on_success": { "1": { "type": "toast", "message": "Sent!", "toast_type": "success" } },\n  "on_error": { "1": { "type": "toast", "message": "Failed", "toast_type": "error" } }\n}',n:"",p:[["api_type","string",'"POST"',"Method"],["url","string",'"https://..."',"Endpoint"],["body","object","{...}","Body"],["on_success","object","{...}","Success"],["on_error","object","{...}","Error"]]},"Confirm":{s:'"onclick": {\n  "1": { "type": "confirm", "title": "Delete?", "message": "Cannot undo." },\n  "2": { "type": "execute_query", "query": "DELETE FROM jobs WHERE id=\'{{rowData.id}}\'" },\n  "3": { "type": "toast", "message": "Deleted", "toast_type": "success" },\n  "4": { "type": "refresh_data", "element_id": "table" }\n}',n:"Steps 2+ run only if confirmed.",p:[["title","string",'"Delete?"',"Title"],["message","string",'"Sure?"',"Body"]]},"Notification":{s:'{\n  "type": "notification",\n  "notification_type": "app",\n  "user_ids": ["{{data.[0].tech_id}}"],\n  "title": "New Job",\n  "message": "Job assigned"\n}',n:"",p:[["notification_type","string",'"app"|"email"',"Channel"],["user_ids","array",'["id"]',"Recipients"]]}},"Data & Logic":{"Data Sources":{s:'{\n  "ui": [],\n  "data": {\n    "jobs_list": "SELECT * FROM jobs WHERE delete=false ORDER BY created_at DESC",\n    "total": "SELECT COUNT(*) as total FROM jobs",\n    "techs": "SELECT userid, username FROM fp_users WHERE active=true"\n  }\n}',n:"SQL queries at view level. Auto-run on load.",p:[["data","object",'{"key":"SQL"}',"Named queries"]]},"Data References":{s:'// First row\n"{{jobs.data.[0].job_number}}"\n\n// Current row\n"{{jobs.data.[index].status}}"\n\n// Full array\n"jobs.data"\n\n// Input value\n"{{input_data.my_id}}"\n\n// Nav argument\n"{{arguments.job_id}}"\n\n// Table row\n"{{rowData.id}}"\n\n// User\n"{{user.name}}"',n:"",p:[["{{q.data.[0].f}}","--","--","First row"],["{{input_data.id}}","--","--","Input"],["{{arguments.k}}","--","--","Nav arg"],["{{rowData.f}}","--","--","Table row"]]},"Conditions":{s:'// Show/hide\n{ "type": "text", "text": "Admin",\n  "visibility_condition": "\'{{user.role}}\'==\'admin\'" }\n\n// Disable\n{ "type": "input",\n  "disabled_condition": "\'{{arguments.mode}}\'==\'view\'" }\n\n// Action guard\n{ "type": "execute_query",\n  "condition": { "type": "expression", "condition": "\'{{status}}\'!=\'done\'" },\n  "query": "UPDATE jobs SET ..." }',n:"",p:[["visibility_condition","string","'{{x}}'=='y'","Show/hide"],["disabled_condition","string","'{{x}}'=='y'","Disable"],["condition","object","{type,condition}","Guard"]]}}};
+var aC=Object.keys(L)[0],aI=Object.keys(L[aC])[0],sT="";
+function col(c){return c.split("\n").map(function(l){if(l.trim().indexOf("//")==0)return'<span class="cmt">'+l+"<\/span>";return l.replace(/"([^"]+)":/g,'<span class="key">"$1"<\/span>:').replace(/: "([^"]*)"/g,': <span class="str">"$1"<\/span>').replace(/: (true|false)/g,': <span class="bool">$1<\/span>').replace(/: (\d+)/g,': <span class="num">$1<\/span>')}).join("\n")}
+function render(){var sb=document.getElementById("sidebar"),h='<div class="sb-hdr"><div class="sb-title">V4 App Builder<\/div><div class="sb-sub">UI Element Library<\/div><\/div><div class="search-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><\/svg><input type="text" id="si" placeholder="Search..." value="'+sT+'"><\/div>';for(var c in L){var its=Object.keys(L[c]).filter(function(i){return!sT||i.toLowerCase().indexOf(sT.toLowerCase())>=0});if(!its.length)continue;h+='<div class="sb-cat">'+c+"<\/div>";its.forEach(function(i){var cl=(aC===c&&aI===i)?"sb-item active":"sb-item";h+='<div class="'+cl+'" data-c="'+c+'" data-i="'+i+'">'+i+"<\/div>"})}sb.innerHTML=h;document.getElementById("si").addEventListener("input",function(e){sT=e.target.value;render();document.getElementById("si").focus()});sb.querySelectorAll(".sb-item").forEach(function(el){el.addEventListener("click",function(){aC=el.dataset.c;aI=el.dataset.i;render()})});var cur=L[aC][aI],ct=document.getElementById("content"),o='<div class="breadcrumb">V4 App Builder / UI Element Library / <span>'+aC+'<\/span><\/div><h1>'+aI+'<\/h1><div class="cat-label">Category: <span>'+aC+"<\/span><\/div>";if(cur.n)o+='<div class="note">'+cur.n+"<\/div>";o+='<div class="code-hdr"><span class="code-title">JSON Syntax<\/span><button class="copy-btn" id="cb">Copy<\/button><\/div><pre>'+col(cur.s)+"<\/pre>";if(cur.p&&cur.p.length){o+='<h3 class="props-title">Properties<\/h3><table><thead><tr><th>Property<\/th><th>Type<\/th><th>Value<\/th><th>Description<\/th><\/tr><\/thead><tbody>';cur.p.forEach(function(p){o+="<tr><td><code class=pk>"+p[0]+"<\/code><\/td><td>"+p[1]+"<\/td><td><code class=pv>"+p[2]+"<\/code><\/td><td>"+p[3]+"<\/td><\/tr>"});o+="<\/tbody><\/table>"}ct.innerHTML=o;document.getElementById("cb").addEventListener("click",function(){navigator.clipboard.writeText(cur.s);this.textContent="Copied!";this.classList.add("copied");var b=this;setTimeout(function(){b.textContent="Copy";b.classList.remove("copied")},2000)})}
+render();
+</script>
+</body>
+</html>
+.sidebar{width:250px;min-width:250px;background:#1e293b;border-right:1px solid #334155;overflow-y:auto;padding:16px 0}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:#334155;border-radius:4px}
+.sb-hdr{padding:0 16px 16px;border-bottom:1px solid #334155;margin-bottom:12px}
+.sb-title{font-size:15px;font-weight:700;color:#f1f5f9}
+.sb-sub{font-size:11px;color:#94a3b8;margin-top:2px}
+.sb-cat{padding:8px 16px;font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:1px;margin-top:8px}
+.sb-item{padding:6px 16px 6px 28px;font-size:13px;color:#94a3b8;cursor:pointer;transition:all .15s;border-radius:0 6px 6px 0;margin-right:8px}
+.sb-item:hover{color:#cbd5e1}
+.sb-item.active{color:#f1f5f9;background:#3b82f6;font-weight:600}
+.main{flex:1;overflow-y:auto;padding:32px}
+.main::-webkit-scrollbar{width:6px}
+.main::-webkit-scrollbar-thumb{background:#334155;border-radius:4px}
+.content{max-width:860px}
+.breadcrumb{font-size:12px;color:#64748b;margin-bottom:20px}
+.breadcrumb span{color:#94a3b8}
+h1{font-size:28px;font-weight:800;color:#f1f5f9;margin-bottom:8px}
+.cat-label{font-size:13px;color:#64748b;margin-bottom:24px}
+.cat-label span{color:#3b82f6}
+.note{background:#1e3a5f;border:1px solid #2563eb;border-radius:8px;padding:12px 16px;margin-bottom:20px;font-size:13px;color:#93c5fd;line-height:1.6}
+.code-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.code-title{font-size:14px;font-weight:700;color:#cbd5e1}
+.copy-btn{background:#334155;color:#e2e8f0;border:none;border-radius:6px;padding:5px 14px;font-size:12px;cursor:pointer;font-weight:500;transition:background .2s}
+.copy-btn:hover{background:#475569}
+.copy-btn.copied{background:#059669}
+pre{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;overflow-x:auto;font-size:13px;line-height:1.6;color:#e2e8f0;font-family:'SF Mono','Fira Code','Cascadia Code',monospace;margin-bottom:28px}
+.props-title{font-size:16px;font-weight:700;color:#cbd5e1;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:8px 12px;color:#64748b;font-weight:600;border-bottom:2px solid #334155}
+td{padding:8px 12px;border-bottom:1px solid #1e293b;vertical-align:top}
+td code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:12px;font-family:'SF Mono',monospace}
+td .pk{color:#7dd3fc}
+td .pv{color:#86efac}
+.key{color:#7dd3fc}.str{color:#86efac}.num{color:#c4b5fd}.bool{color:#fbbf24}.cmt{color:#64748b}
+.search-box{margin:0 16px 12px;position:relative}
+.search-box input{width:100%;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:8px 12px 8px 32px;color:#e2e8f0;font-size:12px;outline:none}
+.search-box input:focus{border-color:#3b82f6}
+.search-box svg{position:absolute;left:10px;top:9px}
+@media(max-width:768px){.sidebar{width:200px;min-width:200px}.main{padding:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="sidebar" id="sidebar"></div>
+  <div class="main"><div class="content" id="content"></div></div>
+</div>
+
+<script>
+const LIBRARY = {
+  "Input Elements": {
+    "Text Element": {
+      syntax: `{\n  "type": "input",\n  "label": "Client Name",\n  "required": false,\n  "element_id": "client_name",\n  "input_type": "text"\n}`,
+      note: "",
+      props: [
+        ["type","string",'"input"',"Component type"],
+        ["input_type","string",'"text"',"Single-line text input"],
+        ["label","string",'"Client Name"',"Field label shown above input"],
+        ["placeholder","string",'"Enter name"',"Placeholder text"],
+        ["element_id","string",'"client_name"',"Unique ID, used as {{input_data.client_name}}"],
+        ["field_name","string",'"client_name"',"Key for saving value"],
+        ["required","boolean","false","Whether field is required"],
+        ["disabled","boolean","false","Disable editing"],
+        ["width","number","6","Grid width (1-12)"],
+        ["value","string",'""',"Pre-filled value"],
+        ["onchange","object","{ }","Actions on value change"]
+      ]
+    },
+    "On Required": {
+      syntax: `{\n  "type": "input",\n  "label": "Client Name",\n  "required": true,\n  "element_id": "client_name",\n  "input_type": "text"\n}`,
+      note: "When required: true, the field shows a validation error 'Input field is required' if left empty on submit.",
+      props: [
+        ["required","boolean","true","Marks field as mandatory"],
+        ["required_condition","string","\"'{{type}}' == 'invoice'\"","Conditionally required"],
+        ["check_required","boolean","true","Set on button to trigger validation"],
+        ["required_element_ids","array",'["input_name"]',"IDs of fields to validate"]
+      ]
+    },
+    "Email": {
+      syntax: `{\n  "type": "input",\n  "label": "Email Address",\n  "required": false,\n  "element_id": "client_email",\n  "input_type": "email",\n  "placeholder": "Enter email address",\n  "width": 6\n}`,
+      note: "",
+      props: [["input_type","string",'"email"',"Email input with validation"],["validation","object","{ }","Custom validation rules"]]
+    },
+    "Phone Number": {
+      syntax: `{\n  "type": "input",\n  "label": "Phone Number",\n  "required": false,\n  "element_id": "client_phone",\n  "input_type": "phone",\n  "placeholder": "+1 (555) 000-0000",\n  "width": 6\n}`,
+      note: "",
+      props: [["input_type","string",'"phone"',"Phone number input"]]
+    },
+    "Dropdown": {
+      syntax: `{\n  "type": "input",\n  "input_type": "dropdown",\n  "label": "Assign Technician",\n  "field_name": "technician_id",\n  "element_id": "input_technician",\n  "placeholder": "Select technician",\n  "display_field": "name",\n  "value_field": "id",\n  "searchable": true,\n  "data": "{{technicians_list.data}}",\n  "width": 6,\n  "required": true,\n  "onchange": {\n    "1": {\n      "type": "update_data",\n      "key": "available_slots",\n      "query": "SELECT * FROM availability WHERE tech_id = '{{input_data.input_technician}}'"\n    }\n  }\n}`,
+      note: "Dropdowns can be static (dropdown_options) or dynamic (data from query).",
+      props: [
+        ["input_type","string",'"dropdown"',"Select from list"],
+        ["display_field","string",'"name"',"Field shown in dropdown"],
+        ["value_field","string",'"id"',"Field stored as value"],
+        ["searchable","boolean","true","Enable search filter"],
+        ["is_multi","boolean","false","Multi-select mode"],
+        ["dropdown_options","array",'["opt1","opt2"]',"Static options list"],
+        ["data","string",'"{{query.data}}"',"Dynamic options from query"]
+      ]
+    },
+    "Number": {
+      syntax: `{\n  "type": "input",\n  "label": "Quantity",\n  "input_type": "number",\n  "element_id": "input_qty",\n  "field_name": "quantity",\n  "min": 0,\n  "max": 1000,\n  "placeholder": "Enter quantity",\n  "width": 4\n}`,
+      note: "",
+      props: [["input_type","string",'"number"',"Numeric input"],["min","number","0","Minimum value"],["max","number","1000","Maximum value"]]
+    },
+    "Date": {
+      syntax: `{\n  "type": "input",\n  "label": "Scheduled Date",\n  "input_type": "date",\n  "element_id": "input_date",\n  "field_name": "scheduled_date",\n  "date_format": "dd MMM yyyy",\n  "enable_range": false,\n  "width": 4,\n  "required": true\n}`,
+      note: "",
+      props: [["input_type","string",'"date"',"Date picker"],["date_format","string",'"dd MMM yyyy"',"Display format"],["enable_range","boolean","false","Date range picker"]]
+    },
+    "MCQ": {
+      syntax: `{\n  "type": "input",\n  "label": "Priority Level",\n  "input_type": "dropdown",\n  "element_id": "input_priority",\n  "field_name": "priority",\n  "dropdown_options": ["Low", "Medium", "High", "Urgent"],\n  "is_multi": true,\n  "width": 6\n}`,
+      note: "MCQ uses input_type: dropdown with static dropdown_options and is_multi: true.",
+      props: [["dropdown_options","array",'["Low","High"]',"Static options"],["is_multi","boolean","true","Allow multiple selections"]]
+    },
+    "Location": {
+      syntax: `{\n  "type": "input",\n  "label": "Job Location",\n  "input_type": "location",\n  "element_id": "input_location",\n  "field_name": "job_location",\n  "placeholder": "Search for address",\n  "width": 12\n}`,
+      note: "",
+      props: [["input_type","string",'"location"',"Location/address picker with map"]]
+    },
+    "File": {
+      syntax: `{\n  "type": "input",\n  "label": "Attachments",\n  "input_type": "file",\n  "element_id": "input_attachments",\n  "field_name": "attachments",\n  "width": 12\n}`,
+      note: "",
+      props: [["input_type","string",'"file"',"File upload"]]
+    },
+    "Image": {
+      syntax: `{\n  "type": "input",\n  "label": "Site Photos",\n  "input_type": "image",\n  "element_id": "input_photos",\n  "field_name": "site_photos",\n  "width": 12\n}`,
+      note: "",
+      props: [["input_type","string",'"image"',"Image upload with preview"]]
+    },
+    "Signature": {
+      syntax: `{\n  "type": "input",\n  "label": "Customer Signature",\n  "input_type": "signature",\n  "element_id": "input_signature",\n  "field_name": "signature",\n  "width": 12,\n  "height": 200\n}`,
+      note: "",
+      props: [["input_type","string",'"signature"',"Signature capture pad"],["height","number","200","Canvas height"]]
+    },
+    "Subform": {
+      syntax: `{\n  "type": "input",\n  "label": "Line Items",\n  "input_type": "subform",\n  "element_id": "input_line_items",\n  "field_name": "line_items",\n  "width": 12,\n  "ui": [\n    { "type": "input", "input_type": "text", "label": "Item", "element_id": "item_name", "width": 6 },\n    { "type": "input", "input_type": "number", "label": "Qty", "element_id": "item_qty", "width": 3 },\n    { "type": "input", "input_type": "number", "label": "Price", "element_id": "item_price", "width": 3 }\n  ]\n}`,
+      note: "Subform nests a repeatable group of inputs. Each row is a record.",
+      props: [["input_type","string",'"subform"',"Repeatable input group"],["ui","array","[...]","Nested input definitions"]]
+    },
+    "Multi-line Text": {
+      syntax: `{\n  "type": "input",\n  "label": "Description",\n  "input_type": "multi_line",\n  "element_id": "input_description",\n  "field_name": "description",\n  "placeholder": "Enter detailed description...",\n  "max_lines": 5,\n  "width": 12\n}`,
+      note: "",
+      props: [["input_type","string",'"multi_line"',"Multi-line textarea"],["max_lines","number","5","Max visible rows"]]
+    },
+    "Checkbox": {
+      syntax: `{\n  "type": "input",\n  "label": "Mark as Urgent",\n  "input_type": "checkbox",\n  "element_id": "input_urgent",\n  "field_name": "is_urgent",\n  "value": "false",\n  "width": 6\n}`,
+      note: "",
+      props: [["input_type","string",'"checkbox"',"Boolean toggle checkbox"]]
+    }
+  },
+  "Components": {
+    "Card View": {
+      syntax: `{\n  "type": "container",\n  "color": "#FFFFFF",\n  "width": 12,\n  "border_radius": 12,\n  "border_color": "#E5E7EB",\n  "border_width": 1,\n  "padding_top": 20,\n  "padding_left": 20,\n  "padding_right": 20,\n  "padding_bottom": 20,\n  "box_shadow": "0 1px 4px rgba(0,0,0,0.08)",\n  "element_id": "card_main",\n  "ui": [\n    { "type": "text", "text": "Card Title", "font_size": 18, "font_weight": "700" },\n    { "type": "space_widget", "space": 8 },\n    { "type": "text", "text": "Description here", "font_size": 13, "color": "#6B7280" }\n  ]\n}`,
+      note: "Cards are containers with border, shadow, padding. Use border_left_width + border_left_color for accent cards.",
+      props: [["type","string",'"container"',"Container component"],["color","string",'"#FFFFFF"',"Background color"],["border_radius","number","12","Corner rounding"],["box_shadow","string",'"0 1px 4px..."',"CSS shadow"],["ui","array","[...]","Child components"],["onclick","object","{ }","Click action"]]
+    },
+    "List View": {
+      syntax: `{\n  "type": "list",\n  "data": "jobs_list.data",\n  "height": 500,\n  "pagination": true,\n  "page_size": 10,\n  "search": true,\n  "search_hint": "Search jobs...",\n  "separator": true,\n  "empty": "No records found",\n  "element_id": "jobs_list_view",\n  "ui": [\n    {\n      "type": "row",\n      "width": 12,\n      "cross_axis_alignment": "center",\n      "ui": [\n        { "type": "text", "text": "{{job_title}}", "font_size": 14, "font_weight": "600" },\n        { "type": "spacer" },\n        { "type": "text", "text": "{{status}}", "font_size": 12, "color": "#6B7280" }\n      ]\n    }\n  ]\n}`,
+      note: "",
+      props: [["type","string",'"list"',"Scrollable list"],["data","string",'"query.data"',"Data source"],["pagination","boolean","true","Enable pagination"],["page_size","number","10","Records per page"],["search","boolean","true","Search bar"],["separator","boolean","true","Lines between items"],["ui","array","[...]","Row template"]]
+    },
+    "Table View": {
+      syntax: `{\n  "type": "table",\n  "data": "jobs_list.data",\n  "width": 12,\n  "pageSize": 15,\n  "show_search": true,\n  "show_pagination": true,\n  "stripe_rows": true,\n  "header_background_color": "#F9FAFB",\n  "header_text_color": "#6B7280",\n  "row_hover_color": "#F9FAFB",\n  "border_radius": 8,\n  "element_id": "jobs_table",\n  "columns": [\n    { "type": "text", "field": "job_number", "title": "Job #", "width": 100, "readOnly": true },\n    { "type": "text", "field": "client_name", "title": "Client", "width": 160, "readOnly": true },\n    {\n      "type": "custom", "field": "status", "title": "Status", "width": 120,\n      "renderer": [{\n        "type": "container",\n        "child": {\n          "type": "text", "text": "{{status}}",\n          "color_key": "status",\n          "color_map": { "active": "#10B981", "pending": "#F59E0B" }\n        },\n        "decoration": {\n          "color_key": "status",\n          "color_map": { "active": "#D1FAE5", "pending": "#FEF3C7" },\n          "borderRadius": 6\n        }\n      }]\n    }\n  ],\n  "actions": [{\n    "type": "button", "icon": "eye", "btn_type": "icon_button",\n    "onclick": {\n      "1": { "type": "navigation", "view_id": "detail_view", "arguments": { "id": "{{rowData.id}}" }, "navigation_type": "view" }\n    }\n  }]\n}`,
+      note: "",
+      props: [["type","string",'"table"',"Data grid"],["data","string",'"query.data"',"Data source"],["columns","array","[...]","Column definitions"],["actions","array","[...]","Per-row actions"],["pageSize","number","15","Rows per page"],["show_search","boolean","true","Search bar"],["stripe_rows","boolean","true","Alternate row colors"]]
+    },
+    "Kanban Board": {
+      syntax: `{\n  "type": "kanban",\n  "data": "kanban_data",\n  "height": 750,\n  "element_id": "jobs_kanban",\n  "board_config": {\n    "id_field": "id",\n    "list_field": "status",\n    "list_order": ["draft", "assigned", "in_progress", "completed"],\n    "title_field": "job_title",\n    "description_field": "client_name"\n  },\n  "on_item_moved": {\n    "1": {\n      "type": "execute_query",\n      "query": "UPDATE jobs SET status = '{{newColumn}}' WHERE id = '{{id}}'"\n    }\n  },\n  "item_onclick": {\n    "1": { "type": "navigation", "view_id": "detail_view", "arguments": { "job_id": "{{id}}" }, "navigation_type": "view" }\n  }\n}`,
+      note: "",
+      props: [["type","string",'"kanban"',"Drag-drop board"],["board_config","object","{...}","Column config"],["on_item_moved","object","{...}","Card move action"],["item_onclick","object","{...}","Card click action"]]
+    },
+    "Tab Group": {
+      syntax: `{\n  "type": "tab_group",\n  "element_id": "main_tabs",\n  "height": 600,\n  "ui": [\n    {\n      "label": "Overview",\n      "element_id": "tab_overview",\n      "ui": [\n        { "type": "text", "text": "Overview content here" }\n      ]\n    },\n    {\n      "label": "History",\n      "element_id": "tab_history",\n      "ui": [\n        { "type": "table", "data": "history.data" }\n      ]\n    }\n  ]\n}`,
+      note: "",
+      props: [["type","string",'"tab_group"',"Horizontal tabs"],["ui","array","[{label, ui}]","Tab definitions"],["height","number","600","Container height"]]
+    },
+    "Popup / Modal": {
+      syntax: `{\n  "type": "popup",\n  "element_id": "add_note_popup",\n  "title": "Add Note",\n  "width": 500,\n  "height": 400,\n  "scrollable": true,\n  "ui": [\n    {\n      "type": "input",\n      "input_type": "multi_line",\n      "label": "Note",\n      "element_id": "input_note"\n    },\n    {\n      "type": "button",\n      "text": "Save",\n      "btn_type": "filled_button",\n      "onclick": {\n        "1": { "type": "execute_query", "query": "INSERT INTO notes (note) VALUES ('{{input_data.input_note}}')" },\n        "2": { "type": "close_popup" },\n        "3": { "type": "refresh_data", "element_id": "notes_list" }\n      }\n    }\n  ]\n}`,
+      note: "Open via: { \"1\": { \"type\": \"popup\", \"element_id\": \"add_note_popup\" } }",
+      props: [["type","string",'"popup"',"Modal dialog"],["title","string",'"Add Note"',"Popup header"],["width","number","500","Width px"],["height","number","400","Height px"],["fullscreen","boolean","false","Full-screen"],["scrollable","boolean","true","Enable scroll"]]
+    },
+    "KPI Cards": {
+      syntax: `{\n  "type": "grouped_counter_1",\n  "width": 12,\n  "columns": 4,\n  "isBackground": true,\n  "element_id": "kpi_row",\n  "cards": [\n    {\n      "icon": "briefcase",\n      "text": "{{stats.data.[0].active}}",\n      "label": "Active Jobs",\n      "color": "#DBEAFE",\n      "icon_color": "#2563EB",\n      "font_weight": "bold",\n      "text_font_size": 24,\n      "label_font_size": 12\n    },\n    {\n      "icon": "check-circle",\n      "text": "{{stats.data.[0].done}}",\n      "label": "Completed",\n      "color": "#D1FAE5",\n      "icon_color": "#059669",\n      "font_weight": "bold",\n      "text_font_size": 24,\n      "label_font_size": 12\n    }\n  ]\n}`,
+      note: "",
+      props: [["type","string",'"grouped_counter_1"',"KPI summary cards"],["cards","array","[{icon,text,label}]","Card definitions"],["columns","number","4","Cards per row"],["isBackground","boolean","true","Show card backgrounds"]]
+    },
+    "Charts": {
+      syntax: `// Donut Chart\n{\n  "type": "donut_chart",\n  "data": "funnel.data",\n  "label": "status",\n  "value": "count",\n  "colors": {\n    "draft": "#8B5CF6",\n    "approved": "#10B981",\n    "declined": "#EF4444"\n  },\n  "element_id": "status_donut"\n}\n\n// Bar Chart\n{\n  "type": "bar_chart",\n  "data": "revenue.data",\n  "label": "month",\n  "value": "revenue",\n  "colors": { "revenue": "#3B82F6" },\n  "element_id": "revenue_bar"\n}`,
+      note: "",
+      props: [["type","string",'"donut_chart" | "bar_chart"',"Chart type"],["data","string",'"query.data"',"Data source"],["label","string",'"status"',"Label field"],["value","string",'"count"',"Value field"],["colors","object","{...}","Value to color map"]]
+    },
+    "Map Widget": {
+      syntax: `{\n  "type": "map_widget",\n  "data": "locations.data",\n  "height": 400,\n  "width": 12,\n  "element_id": "jobs_map",\n  "options": {\n    "lat_field": "latitude",\n    "lng_field": "longitude",\n    "label_field": "location_name"\n  },\n  "zoom": 12,\n  "marker_color": "#3B82F6"\n}`,
+      note: "",
+      props: [["type","string",'"map_widget"',"Map with markers"],["options","object","{lat_field, lng_field}","Field mapping"],["zoom","number","12","Default zoom"],["marker_color","string",'"#3B82F6"',"Marker color"]]
+    }
+  },
+  "Layout Elements": {
+    "Sidebar": {
+      syntax: `{\n  "type": "sidebar",\n  "width": 240,\n  "background_color": "#1E293B",\n  "header": "MyApp",\n  "header_color": "#FFFFFF",\n  "element_id": "sidebar_main",\n  "footer": {\n    "user_name": "{{user.name}}",\n    "user_role": "Dispatcher",\n    "switch_role": true\n  },\n  "items": [\n    {\n      "icon": "home",\n      "label": "Dashboard",\n      "active_icon_color": "#FFFFFF",\n      "active_text_color": "#FFFFFF",\n      "inactive_icon_color": "#9CA3AF",\n      "inactive_text_color": "#D1D5DB",\n      "active_background_color": "#3B82F6",\n      "children": [],\n      "onclick": {\n        "1": { "type": "navigation", "view_id": "home_view", "navigation_type": "view" }\n      }\n    }\n  ]\n}`,
+      note: "",
+      props: [["type","string",'"sidebar"',"Navigation sidebar"],["items","array","[{icon,label,onclick}]","Nav items"],["header","string",'"MyApp"',"App name"],["width","number","240","Sidebar width"],["footer","object","{user_name}","Footer user info"]]
+    },
+    "Row": {
+      syntax: `{\n  "type": "row",\n  "width": 12,\n  "cross_axis_alignment": "center",\n  "padding_left": 24,\n  "padding_right": 24,\n  "ui": [\n    { "type": "text", "text": "Page Title", "font_size": 22, "font_weight": "700", "color": "#111827" },\n    { "type": "spacer" },\n    { "type": "button", "text": "Add New", "btn_type": "filled_button", "background_color": "#3B82F6", "text_color": "#FFFFFF" }\n  ]\n}`,
+      note: "",
+      props: [["type","string",'"row"',"Horizontal layout"],["cross_axis_alignment","string",'"center"',"Vertical: center, start, end, stretch"],["main_axis_alignment","string",'"start"',"Horizontal: start, center, end, space-between"]]
+    },
+    "Column": {
+      syntax: `{\n  "type": "column",\n  "width": 6,\n  "cross_axis_alignment": "start",\n  "ui": [\n    { "type": "text", "text": "Title", "font_size": 18, "font_weight": "700" },\n    { "type": "space_widget", "space": 4 },\n    { "type": "text", "text": "Subtitle", "font_size": 13, "color": "#6B7280" }\n  ]\n}`,
+      note: "",
+      props: [["type","string",'"column"',"Vertical layout"],["expanded","boolean","false","Fill vertical space"],["scrollable","boolean","false","Enable scroll"]]
+    },
+    "Wrap": {
+      syntax: `{\n  "type": "wrap",\n  "width": 12,\n  "spacing": 16,\n  "run_spacing": 12,\n  "element_id": "cards_grid",\n  "ui": [\n    { "type": "container", "width": 3, "ui": [] },\n    { "type": "container", "width": 3, "ui": [] }\n  ]\n}`,
+      note: "",
+      props: [["type","string",'"wrap"',"Wrapping grid layout"],["spacing","number","16","Horizontal gap"],["run_spacing","number","12","Vertical gap"]]
+    },
+    "Spacer / Divider": {
+      syntax: `// Fixed vertical gap\n{ "type": "space_widget", "space": 24 }\n\n// Horizontal gap\n{ "type": "space_widget", "space": 16, "is_horizontal": true }\n\n// Flexible spacer (fills remaining space)\n{ "type": "spacer" }\n\n// Flexible spacer (alias)\n{ "type": "gutter" }\n\n// Divider line\n{ "type": "divider", "color": "#E5E7EB", "thickness": 1 }`,
+      note: "",
+      props: [["space","number","24","Gap size in px"],["is_horizontal","boolean","false","Horizontal direction"],["thickness","number","1","Divider thickness"]]
+    }
+  },
+  "Functions": {
+    "Navigation": {
+      syntax: `// Navigate to a view\n{\n  "type": "navigation",\n  "app_id": "EuGQxgu",\n  "view_id": "job_detail_view",\n  "navigation_type": "view",\n  "arguments": {\n    "job_id": "{{rowData.id}}",\n    "job_number": "{{rowData.job_number}}"\n  }\n}\n\n// Navigate to URL\n{\n  "type": "navigation",\n  "navigation_type": "url",\n  "url": "https://example.com/report"\n}\n\n// Go back\n{ "type": "navigation", "back": true }`,
+      note: "",
+      props: [["navigation_type","string",'"view" | "url"',"Target type"],["view_id","string",'"detail_view"',"Target view"],["arguments","object","{key: value}","Data to pass"],["back","boolean","true","Go back"],["replace","boolean","false","Replace history"]]
+    },
+    "Execute Query": {
+      syntax: `// INSERT\n{\n  "type": "execute_query",\n  "query": "INSERT INTO jobs (title, status) VALUES ('{{input_data.input_title}}', 'draft')",\n  "success_message": "Job created!"\n}\n\n// UPDATE\n{\n  "type": "execute_query",\n  "query": "UPDATE jobs SET status = 'completed' WHERE id = '{{arguments.job_id}}'"\n}\n\n// DELETE (soft)\n{\n  "type": "execute_query",\n  "query": "UPDATE jobs SET delete = true WHERE id = '{{rowData.id}}'"\n}`,
+      note: "",
+      props: [["type","string",'"execute_query"',"Run SQL mutation"],["query","string",'"INSERT INTO..."',"SQL statement"],["success_message","string",'"Saved!"',"Success toast"],["condition","object","{type, condition}","Guard condition"]]
+    },
+    "Update Data": {
+      syntax: `{\n  "type": "update_data",\n  "key": "jobs_list",\n  "query": "SELECT * FROM jobs WHERE status = '{{input_data.filter_status}}' ORDER BY created_at DESC"\n}`,
+      note: "",
+      props: [["key","string",'"jobs_list"',"Data source to refresh"],["query","string",'"SELECT..."',"Override query"]]
+    },
+    "Toast & Snackbar": {
+      syntax: `// Toast notification\n{\n  "type": "toast",\n  "message": "Job saved successfully",\n  "toast_type": "success",\n  "duration": "3"\n}\n\n// Snackbar\n{\n  "type": "snackbar",\n  "message": "Record updated."\n}`,
+      note: "",
+      props: [["message","string",'"Saved!"',"Notification text"],["toast_type","string",'"success" | "error" | "info"',"Toast style"],["duration","string",'"3"',"Seconds"]]
+    },
+    "API Call": {
+      syntax: `{\n  "type": "api",\n  "api_type": "POST",\n  "url": "https://n8n.example.com/webhook/send-sms",\n  "element_id": "api_send_sms",\n  "body": {\n    "phone": "{{job_detail.data.[0].client_phone}}",\n    "message": "Your technician is on the way"\n  },\n  "on_success": {\n    "1": { "type": "toast", "message": "SMS sent!", "toast_type": "success" }\n  },\n  "on_error": {\n    "1": { "type": "toast", "message": "Failed to send", "toast_type": "error" }\n  }\n}`,
+      note: "",
+      props: [["api_type","string",'"POST"',"HTTP method"],["url","string",'"https://..."',"Endpoint"],["body","object","{...}","Request body"],["on_success","object","{...}","Success actions"],["on_error","object","{...}","Error actions"]]
+    },
+    "Popup Actions": {
+      syntax: `// Open popup\n{ "type": "popup", "element_id": "add_note_popup" }\n\n// Close popup\n{ "type": "close_popup" }\n\n// Dismiss popup (alias)\n{ "type": "dismiss_popup" }`,
+      note: "",
+      props: [["element_id","string",'"popup_id"',"Popup to open"]]
+    },
+    "Confirm Dialog": {
+      syntax: `"onclick": {\n  "1": {\n    "type": "confirm",\n    "title": "Delete Job?",\n    "message": "This action cannot be undone.",\n    "confirm_text": "Yes, Delete",\n    "cancel_text": "Cancel"\n  },\n  "2": {\n    "type": "execute_query",\n    "query": "DELETE FROM jobs WHERE id = '{{rowData.id}}'"\n  },\n  "3": { "type": "toast", "message": "Deleted", "toast_type": "success" },\n  "4": { "type": "refresh_data", "element_id": "jobs_table" }\n}`,
+      note: "Steps 2+ only execute if user confirms.",
+      props: [["title","string",'"Delete?"',"Dialog title"],["message","string",'"Are you sure?"',"Dialog body"],["confirm_text","string",'"Yes"',"Confirm button"],["cancel_text","string",'"Cancel"',"Cancel button"]]
+    },
+    "Notification": {
+      syntax: `{\n  "type": "notification",\n  "notification_type": "app",\n  "user_ids": ["{{data.[0].technician_userid}}"],\n  "title": "New Job Assigned",\n  "message": "Job {{arguments.job_number}} assigned to you",\n  "app_notification_type": "info",\n  "data": {\n    "app_id": "mobile_app_id",\n    "view_id": "job_detail"\n  }\n}`,
+      note: "",
+      props: [["notification_type","string",'"app" | "email"',"Channel"],["user_ids","array",'["id"]',"Recipients"],["title","string",'"Title"',"Notification title"],["message","string",'"Body"',"Notification body"]]
+    },
+    "PDF & Export": {
+      syntax: `// Download PDF\n{\n  "type": "download_pdf",\n  "title": "Invoice-{{data.[0].number}}.pdf",\n  "pdf_group_id": "ef866143-9b97-...",\n  "arguments": { "invoice_number": "{{data.[0].number}}" }\n}\n\n// Export CSV\n{\n  "type": "export_data",\n  "query": "SELECT id, name, status FROM jobs",\n  "filename": "jobs_export",\n  "button_text": "Export CSV",\n  "button_color": "#10B981"\n}`,
+      note: "",
+      props: [["pdf_group_id","string",'"uuid"',"PDF template ID"],["filename","string",'"export"',"CSV filename"],["query","string",'"SELECT..."',"Export query"]]
+    }
+  },
+  "Data & Logic": {
+    "Data Sources": {
+      syntax: `// View-level data (runs on screen load)\n{\n  "ui": [],\n  "data": {\n    "jobs_list": "SELECT * FROM jobs WHERE delete = false ORDER BY created_at DESC",\n    "total_count": "SELECT COUNT(*) as total FROM jobs WHERE delete = false",\n    "tech_list": "SELECT userid, username FROM fp_users WHERE active = true"\n  }\n}`,
+      note: "Data sources are SQL queries defined at the view level. They auto-execute on screen load.",
+      props: [["data","object",'{ "key": "SQL" }',"Named queries"]]
+    },
+    "Data References": {
+      syntax: `// First row, specific field\n"{{jobs_list.data.[0].job_number}}"\n\n// Current row in list/table\n"{{jobs_list.data.[index].status}}"\n\n// Full data array (for tables/lists)\n"jobs_list.data"\n\n// Input field value\n"{{input_data.my_element_id}}"\n\n// Navigation argument\n"{{arguments.job_id}}"\n\n// Table row data (in actions)\n"{{rowData.id}}"\n\n// Current user\n"{{user.name}}"\n"{{user.id}}"`,
+      note: "",
+      props: [["{{query.data.[0].field}}","--","--","First row field"],["{{input_data.id}}","--","--","Input value"],["{{arguments.key}}","--","--","Nav argument"],["{{rowData.field}}","--","--","Table row field"]]
+    },
+    "Conditions": {
+      syntax: `// Visibility condition (show/hide)\n{\n  "type": "text",\n  "text": "Admin Only",\n  "visibility_condition": "'{{user.role}}' == 'admin'"\n}\n\n// Disabled condition\n{\n  "type": "input",\n  "disabled_condition": "'{{arguments.mode}}' == 'view'"\n}\n\n// Required condition\n{\n  "type": "input",\n  "required_condition": "'{{arguments.type}}' == 'invoice'"\n}\n\n// Action guard\n{\n  "type": "execute_query",\n  "condition": { "type": "expression", "condition": "'{{status}}' != 'completed'" },\n  "query": "UPDATE jobs SET ..."\n}`,
+      note: "",
+      props: [["visibility_condition","string","'{{x}}' == 'y'","Show/hide"],["disabled_condition","string","'{{x}}' == 'y'","Disable"],["required_condition","string","'{{x}}' == 'y'","Required"],["condition","object","{type, condition}","Action guard"]]
+    }
+  }
+};
+
+let activeCat = Object.keys(LIBRARY)[0];
+let activeItem = Object.keys(LIBRARY[activeCat])[0];
+let searchTerm = "";
+
+function colorize(code) {
+  return code.split("\n").map(line => {
+    if (line.trim().startsWith("//")) return `<span class="cmt">${line}</span>`;
+    return line
+      .replace(/"([^"]+)":/g, '<span class="key">"$1"</span>:')
+      .replace(/: "([^"]*)"/g, ': <span class="str">"$1"</span>')
+      .replace(/: (true|false)/g, ': <span class="bool">$1</span>')
+      .replace(/: (\d+)/g, ': <span class="num">$1</span>');
+  }).join("\n");
+}
+
+function render() {
+  const sb = document.getElementById("sidebar");
+  let shtml = `<div class="sb-hdr"><div class="sb-title">V4 App Builder</div><div class="sb-sub">UI Element Library</div></div>`;
+  shtml += `<div class="search-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="searchInput" placeholder="Search elements..." value="${searchTerm}"></div>`;
+
+  for (const cat of Object.keys(LIBRARY)) {
+    const items = Object.keys(LIBRARY[cat]).filter(i => !searchTerm || i.toLowerCase().includes(searchTerm.toLowerCase()));
+    if (items.length === 0) continue;
+    shtml += `<div class="sb-cat">${cat}</div>`;
+    for (const item of items) {
+      const cls = (activeCat === cat && activeItem === item) ? "sb-item active" : "sb-item";
+      shtml += `<div class="${cls}" data-cat="${cat}" data-item="${item}">${item}</div>`;
+    }
+  }
+  sb.innerHTML = shtml;
+
+  document.getElementById("searchInput").addEventListener("input", e => {
+    searchTerm = e.target.value;
+    render();
+    document.getElementById("searchInput").focus();
+  });
+
+  sb.querySelectorAll(".sb-item").forEach(el => {
+    el.addEventListener("click", () => {
+      activeCat = el.dataset.cat;
+      activeItem = el.dataset.item;
+      render();
+    });
+  });
+
+  const cur = LIBRARY[activeCat][activeItem];
+  const ct = document.getElementById("content");
+  let html = `<div class="breadcrumb">V4 App Builder / UI Element Library / <span>${activeCat}</span></div>`;
+  html += `<h1>${activeItem}</h1>`;
+  html += `<div class="cat-label">Category: <span>${activeCat}</span></div>`;
+  if (cur.note) html += `<div class="note">${cur.note}</div>`;
+  html += `<div class="code-hdr"><span class="code-title">JSON Syntax</span><button class="copy-btn" id="copyBtn">Copy</button></div>`;
+  html += `<pre>${colorize(cur.syntax)}</pre>`;
+
+  if (cur.props && cur.props.length > 0) {
+    html += `<h3 class="props-title">Properties</h3><table><thead><tr><th>Property</th><th>Type</th><th>Value</th><th>Description</th></tr></thead><tbody>`;
+    for (const p of cur.props) {
+      html += `<tr><td><code class="pk">${p[0]}</code></td><td>${p[1]}</td><td><code class="pv">${p[2]}</code></td><td>${p[3]}</td></tr>`;
+    }
+    html += `</tbody></table>`;
+  }
+  ct.innerHTML = html;
+
+  document.getElementById("copyBtn").addEventListener("click", function() {
+    navigator.clipboard.writeText(cur.syntax);
+    this.textContent = "Copied!";
+    this.classList.add("copied");
+    setTimeout(() => { this.textContent = "Copy"; this.classList.remove("copied"); }, 2000);
+  });
+}
+
+render();
+</script>
+</body>
+</html>
